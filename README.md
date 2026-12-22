@@ -1,10 +1,10 @@
 # Discrete & Continuous Probability Distributions
 
-An interactive educational web application for exploring discrete and continuous probability distributions and their industry applications.
+An interactive web application and Python notebook collection for exploring probability theory, statistical distributions, hypothesis testing, regression, and time series analysis.
 
 Repository: https://github.com/Eshhn/probability-distributions
 
-## Modules
+## Interactive Web Application
 
 ### Discrete Probability Distributions
 1. **Binomial Distribution**
@@ -21,7 +21,7 @@ Repository: https://github.com/Eshhn/probability-distributions
    - PMF & CDF calculators ($P(X=k)$, $P(X \le k)$, $P(X > k)$) and summary statistics
    - Interactive SVG PMF bar chart with vertical dashed mean line and hover tooltip
 
-### Continuous Probability Distributions: Industry Applications
+### Continuous Probability Distributions
 1. **Normal Distribution — Manufacturing Quality Control**
    - Interactive inputs for $\mu$, $\sigma$, Lower Specification Limit (LSL), Upper Specification Limit (USL), and selected diameter $x$
    - Computes $f(x)$, $P(\text{LSL} \le X \le \text{USL})$, $P(X < \text{LSL})$, $P(X > \text{USL})$, and expected defect percentage
@@ -35,6 +35,16 @@ Repository: https://github.com/Eshhn/probability-distributions
    - Computes standard error ($\sigma/\sqrt{n}$), Z-score, $P(\bar{X} \le \bar{x})$, and $P(\bar{X} > \bar{x})$
    - Dynamic SVG sampling distribution curve with shaded probability regions
 
+## Python Notebooks (`notebooks/`)
+
+- `notebooks/probability_and_bayes_theorem.ipynb` — Classical & empirical probability, addition/multiplication rules, Law of Large Numbers simulation, and Bayes' Theorem
+- `notebooks/discrete_probability_distributions.ipynb` — Binomial, Poisson, and Geometric PMF/moments analysis and Monte Carlo simulations
+- `notebooks/least_squares_curve_fitting.ipynb` — Linear, quadratic, exponential, and power curve fitting via Least Squares with $R^2$ evaluation
+- `notebooks/correlation_and_regression.ipynb` — Pearson correlation, Spearman rank correlation, and linear regression lines
+- `notebooks/sampling_z_test_confidence_intervals.ipynb` — Sampling distributions, standard error convergence, confidence intervals, and Z-tests
+- `notebooks/t_test_and_chi_square.ipynb` — One-sample, two-sample, and paired t-tests, plus Chi-square goodness-of-fit and independence tests
+- `notebooks/time_series_analysis_arma.ipynb` — Additive decomposition, Moving Average & Holt-Winters smoothing, ADF stationarity test, and ARIMA forecasting
+
 ## UI & Features
 - **Dark Mode Toggle**: Switch between Light and Dark themes in the header (`localStorage`-persisted)
 - **Readable Mathematical Notation**: Stacked numerator/denominator fractions and formatted formulas across all modules
@@ -44,6 +54,7 @@ Repository: https://github.com/Eshhn/probability-distributions
 - `index.html` — Application layout, navigation (`Home`, `Binomial`, `Poisson`, `Geometric`, `Normal`, `Exponential`, `CLT`), and module views
 - `styles.css` — Light/dark theme variables, stacked fraction styling, responsive cards, and chart styles
 - `app.js` — Client-side routing, statistical calculations, input validation, dark mode persistence, and SVG chart rendering
+- `notebooks/` — Standalone Jupyter notebooks for probability, statistics, and time series analysis
 
 ## Running Locally
 

@@ -1510,11 +1510,11 @@
       themeToggleBtn.textContent = "Dark Mode";
     }
   }
-  const savedTheme = localStorage.getItem("sdav-theme") || "light";
+  const savedTheme = localStorage.getItem("prob-dist-theme") || "light";
   applyTheme(savedTheme);
   themeToggleBtn.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    localStorage.setItem("sdav-theme", next);
+    localStorage.setItem("prob-dist-theme", next);
     applyTheme(next);
   });
 
