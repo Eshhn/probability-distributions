@@ -45,6 +45,11 @@ Repository: https://github.com/Eshhn/probability-distributions
 - `notebooks/6_sampling_z_test_confidence_intervals.ipynb` — Sampling distributions, standard error convergence, confidence intervals, and Z-tests
 - `notebooks/7_t_test_and_chi_square.ipynb` — One-sample, two-sample, and paired t-tests, plus Chi-square goodness-of-fit and independence tests
 - `notebooks/8_time_series_analysis_arma.ipynb` — Additive decomposition, Moving Average & Holt-Winters smoothing, ADF stationarity test, and ARIMA forecasting
+- `notebooks/Case_Study_1_Student_Performance.ipynb` — Student performance analysis using Z-test, Welch t-test, Chi-square, correlation, and linear regression
+- `notebooks/Case_Study_2_Spam_Detection.ipynb` — Spam detection using Bayes' Theorem, Multinomial Naive Bayes, and classification metrics
+- `notebooks/Case_Study_3_Stock_Market_Forecasting.ipynb` — Stock market log returns, ADF stationarity test, and ARIMA(1,1,1) forecasting
+- `notebooks/Case_Study_4_Quality_Control.ipynb` — Manufacturing quality control using Normal tolerance limits and one-sample t-test
+- `notebooks/Case_Study_5_COVID19_Analysis.ipynb` — Epidemic data analysis using Bayesian updating, two-sample t-test, and quadratic trend fitting
 
 ## UI & Features
 - **Dark Mode Toggle**: Switch between Light and Dark themes in the header (`localStorage`-persisted)
