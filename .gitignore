@@ -1,0 +1,4 @@
+report docs/
+*.docx
+*.pdf
+.~lock.*
