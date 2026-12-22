@@ -706,7 +706,7 @@
       const xv = xMin + ((xMax - xMin) * i) / 200;
       curvePts.push(`${i === 0 ? "M" : "L"} ${toSvgX(xv)} ${toSvgY(normalPDF(xv, mu, sigma))}`);
     }
-    normChartSvg.appendChild(createSvgEl("path", { d: curvePts.join(" "), fill: "none", stroke: "#1e293b", "stroke-width": 2.2 }));
+    normChartSvg.appendChild(createSvgEl("path", { d: curvePts.join(" "), fill: "none", stroke: "#3b82f6", "stroke-width": 2.2 }));
 
     // Axes
     normChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: margin.top + plotH, stroke: "#94a3b8", "stroke-width": 1.2 }));
@@ -906,7 +906,7 @@
       const tv = (xMax * i) / 200;
       curvePts.push(`${i === 0 ? "M" : "L"} ${toSvgX(tv)} ${toSvgY(expPDF(tv))}`);
     }
-    expChartSvg.appendChild(createSvgEl("path", { d: curvePts.join(" "), fill: "none", stroke: "#1e293b", "stroke-width": 2.2 }));
+    expChartSvg.appendChild(createSvgEl("path", { d: curvePts.join(" "), fill: "none", stroke: "#3b82f6", "stroke-width": 2.2 }));
 
     expChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: margin.top + plotH, stroke: "#94a3b8", "stroke-width": 1.2 }));
     expChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: margin.top + plotH, x2: width - margin.right, y2: margin.top + plotH, stroke: "#94a3b8", "stroke-width": 1.2 }));
@@ -1344,6 +1344,161 @@
     renderGeometric();
   });
 
+  // --- Central Limit Theorem (Warehouse Processing Time) ---
+  const cltMuInput = document.getElementById("clt-mu");
+  const cltSigmaInput = document.getElementById("clt-sigma");
+  const cltNInput = document.getElementById("clt-n");
+  const cltXbarInput = document.getElementById("clt-xbar");
+  const cltMuError = document.getElementById("clt-mu-error");
+  const cltSigmaError = document.getElementById("clt-sigma-error");
+  const cltNError = document.getElementById("clt-n-error");
+  const cltXbarError = document.getElementById("clt-xbar-error");
+
+  const cltMeanVal = document.getElementById("clt-mean-val");
+  const cltSeVal = document.getElementById("clt-se-val");
+  const cltZVal = document.getElementById("clt-z-val");
+  const cltXbarLabelA = document.getElementById("clt-xbar-label-a");
+  const cltXbarLabelB = document.getElementById("clt-xbar-label-b");
+  const cltCdfVal = document.getElementById("clt-cdf-val");
+  const cltGtVal = document.getElementById("clt-gt-val");
+  const cltInterpretation = document.getElementById("clt-interpretation");
+  const cltChartSvg = document.getElementById("clt-chart");
+
+  function renderCLT() {
+    const mu = parseFinite(cltMuInput);
+    const sigma = parseFinite(cltSigmaInput);
+    const n = parseFinite(cltNInput);
+    const xBar = parseFinite(cltXbarInput);
+
+    let valid = true;
+    setFieldError(cltMuInput, cltMuError, Number.isNaN(mu) ? "Enter a valid population mean μ." : "");
+    if (Number.isNaN(mu)) valid = false;
+
+    if (Number.isNaN(sigma) || sigma <= 0) {
+      setFieldError(cltSigmaInput, cltSigmaError, "σ must be greater than 0.");
+      valid = false;
+    } else {
+      setFieldError(cltSigmaInput, cltSigmaError, "");
+    }
+
+    if (!Number.isInteger(n) || n < 1 || n > 500) {
+      setFieldError(cltNInput, cltNError, "Sample size n must be an integer between 1 and 500.");
+      valid = false;
+    } else {
+      setFieldError(cltNInput, cltNError, "");
+    }
+
+    setFieldError(cltXbarInput, cltXbarError, Number.isNaN(xBar) ? "Enter a valid target mean x̄." : "");
+    if (Number.isNaN(xBar)) valid = false;
+
+    if (!valid) return;
+
+    const se = sigma / Math.sqrt(n);
+    const z = (xBar - mu) / se;
+    const pLe = normalCDF(xBar, mu, se);
+    const pGt = 1.0 - pLe;
+
+    cltMeanVal.textContent = `${mu.toFixed(2)} min`;
+    cltSeVal.textContent = `${se.toFixed(4)} min`;
+    cltZVal.textContent = z.toFixed(4);
+    cltXbarLabelA.textContent = xBar.toFixed(2);
+    cltXbarLabelB.textContent = xBar.toFixed(2);
+    cltCdfVal.textContent = pLe.toFixed(4);
+    cltGtVal.textContent = pGt.toFixed(4);
+
+    const cltNote = n >= 30
+      ? "Since n ≥ 30, the Normal approximation is reliable even if individual order times are skewed."
+      : "Note: For n < 30, the Normal approximation is exact only if individual order times are already Normal.";
+    cltInterpretation.textContent = `For batches of n = ${n} orders (μ = ${mu.toFixed(2)} min, σ = ${sigma.toFixed(2)} min), the batch mean X̄ has standard error SE = ${se.toFixed(4)} min. There is a ${(pLe * 100).toFixed(2)}% probability that the batch average is ≤ ${xBar.toFixed(2)} min, and a ${(pGt * 100).toFixed(2)}% probability it exceeds ${xBar.toFixed(2)} min. ${cltNote}`;
+
+    renderCLTChart(mu, se, xBar);
+  }
+
+  function renderCLTChart(mu, se, xBar) {
+    const width = 720;
+    const height = 380;
+    const margin = { top: 28, right: 24, bottom: 48, left: 64 };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+
+    cltChartSvg.replaceChildren();
+
+    const xMin = Math.min(mu - 4 * se, xBar - se);
+    const xMax = Math.max(mu + 4 * se, xBar + se);
+    const yMax = normalPDF(mu, mu, se) * 1.15;
+
+    const toSvgX = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
+    const toSvgY = (y) => margin.top + plotH - (y / yMax) * plotH;
+
+    for (let i = 0; i <= 4; i += 1) {
+      const val = (yMax * i) / 4;
+      const y = toSvgY(val);
+      cltChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: y, x2: width - margin.right, y2: y, stroke: "#cbd5e1", "stroke-opacity": 0.45, "stroke-width": 1 }));
+      const label = createSvgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#64748b", "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+      label.textContent = val.toFixed(2);
+      cltChartSvg.appendChild(label);
+    }
+
+    function buildArea(start, end) {
+      const steps = 80;
+      const pts = [`M ${toSvgX(start)} ${toSvgY(0)}`];
+      for (let i = 0; i <= steps; i += 1) {
+        const xv = start + ((end - start) * i) / steps;
+        pts.push(`L ${toSvgX(xv)} ${toSvgY(normalPDF(xv, mu, se))}`);
+      }
+      pts.push(`L ${toSvgX(end)} ${toSvgY(0)} Z`);
+      return pts.join(" ");
+    }
+
+    const clampedX = clamp(xBar, xMin, xMax);
+    if (clampedX > xMin) {
+      cltChartSvg.appendChild(createSvgEl("path", { d: buildArea(xMin, clampedX), fill: "rgba(52, 211, 153, 0.45)" }));
+    }
+    if (xMax > clampedX) {
+      cltChartSvg.appendChild(createSvgEl("path", { d: buildArea(clampedX, xMax), fill: "rgba(251, 146, 60, 0.45)" }));
+    }
+
+    const curvePts = [];
+    for (let i = 0; i <= 200; i += 1) {
+      const xv = xMin + ((xMax - xMin) * i) / 200;
+      curvePts.push(`${i === 0 ? "M" : "L"} ${toSvgX(xv)} ${toSvgY(normalPDF(xv, mu, se))}`);
+    }
+    cltChartSvg.appendChild(createSvgEl("path", { d: curvePts.join(" "), fill: "none", stroke: "#3b82f6", "stroke-width": 2.2 }));
+
+    cltChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: margin.top, x2: margin.left, y2: margin.top + plotH, stroke: "#94a3b8", "stroke-width": 1.2 }));
+    cltChartSvg.appendChild(createSvgEl("line", { x1: margin.left, y1: margin.top + plotH, x2: width - margin.right, y2: margin.top + plotH, stroke: "#94a3b8", "stroke-width": 1.2 }));
+
+    for (let i = 0; i <= 6; i += 1) {
+      const xv = xMin + ((xMax - xMin) * i) / 6;
+      const lbl = createSvgEl("text", { x: toSvgX(xv), y: margin.top + plotH + 18, "text-anchor": "middle", "font-size": 11, fill: "#64748b", "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+      lbl.textContent = xv.toFixed(2);
+      cltChartSvg.appendChild(lbl);
+    }
+
+    [
+      { val: mu, color: "#64748b", label: `μ=${mu.toFixed(2)}` },
+      { val: xBar, color: "#ea580c", label: `x̄=${xBar.toFixed(2)}` },
+    ].forEach((ref, idx) => {
+      const sx = toSvgX(ref.val);
+      cltChartSvg.appendChild(createSvgEl("line", { x1: sx, y1: margin.top, x2: sx, y2: margin.top + plotH, stroke: ref.color, "stroke-width": 1.8, "stroke-dasharray": "5 4" }));
+      const t = createSvgEl("text", { x: sx + 4, y: margin.top + 14 + idx * 14, "font-size": 10.5, "font-weight": "700", fill: ref.color, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace" });
+      t.textContent = ref.label;
+      cltChartSvg.appendChild(t);
+    });
+
+    const xTitle = createSvgEl("text", { x: margin.left + plotW / 2, y: height - 8, "text-anchor": "middle", "font-size": 12, fill: "#64748b", "font-weight": "600" });
+    xTitle.textContent = "Sample Mean X̄ (min)";
+    cltChartSvg.appendChild(xTitle);
+
+    const yTitle = createSvgEl("text", { x: 16, y: margin.top + plotH / 2, "text-anchor": "middle", "font-size": 12, fill: "#64748b", "font-weight": "600", transform: `rotate(-90 16 ${margin.top + plotH / 2})` });
+    yTitle.textContent = "Sampling Density f(x̄) (min⁻¹)";
+    cltChartSvg.appendChild(yTitle);
+  }
+
+  [cltMuInput, cltSigmaInput, cltNInput, cltXbarInput].forEach((el) => {
+    el.addEventListener("input", renderCLT);
+  });
+
   // --- Dark Mode Toggle ---
   const themeToggleBtn = document.getElementById("theme-toggle");
   function applyTheme(theme) {
@@ -1371,4 +1526,5 @@
   renderGeometric();
   renderNormal();
   renderExponential();
+  renderCLT();
 })();

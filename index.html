@@ -115,14 +115,14 @@
         <article class="card module-card">
           <div class="module-header">
             <h3>3. Central Limit Theorem</h3>
-            <span class="badge badge-pending">Layout Preview</span>
+            <span class="badge badge-ready">Available</span>
           </div>
           <p>
             <strong>Warehouse Processing Time:</strong> Explore how sample means converge to a
-            Normal distribution as sample size <em>n</em> grows.
+            Normal distribution as batch size <em>n</em> grows.
           </p>
-          <button type="button" class="btn btn-secondary" data-route="clt">
-            View Module Layout
+          <button type="button" class="btn btn-primary" data-route="clt">
+            Open CLT Module
           </button>
         </article>
       </div>
@@ -224,7 +224,7 @@
             <div class="card stat-card">
               <span class="stat-card-label">Skewness</span>
               <strong id="stat-skew" class="stat-card-value mono">0.1406</strong>
-              <span class="stat-card-formula">(1 &minus; 2p) / &radic;(np(1 &minus; p))</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1 &minus; 2p</span><span class="den">&radic;(np(1 &minus; p))</span></span></span>
             </div>
           </div>
 
@@ -233,7 +233,7 @@
               <div>
                 <h3>PMF Calculator</h3>
                 <p class="pmf-formula">
-                  <code>P(X=k) = C(n,k) p^k (1-p)^(n-k)</code>
+                  <span class="math-formula">P(X = k) = C(n, k) &middot; p<sup>k</sup> &middot; (1 &minus; p)<sup>n &minus; k</sup></span>
                 </p>
               </div>
               <div class="pmf-result-box">
@@ -294,7 +294,9 @@
           <h2 id="poisson-heading">Poisson Distribution</h2>
           <p class="subtitle">
             X ~ Poisson(&lambda;) &mdash; Probability Mass Function:
-            <code>P(X = k) = (e^(-&lambda;) &middot; &lambda;^k) / k!</code>
+            <span class="math-formula">
+              P(X = k) = <span class="frac"><span class="num">e<sup>&minus;&lambda;</sup> &middot; &lambda;<sup>k</sup></span><span class="den">k!</span></span>
+            </span>
           </p>
         </div>
       </div>
@@ -373,7 +375,7 @@
             <div class="card stat-card">
               <span class="stat-card-label">Skewness</span>
               <strong id="pois-stat-skew" class="stat-card-value mono">0.5</strong>
-              <span class="stat-card-formula">1 / &radic;&lambda;</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1</span><span class="den">&radic;&lambda;</span></span></span>
             </div>
           </div>
 
@@ -382,7 +384,7 @@
               <div>
                 <h3>PMF &amp; CDF Calculator</h3>
                 <p class="pmf-formula">
-                  <code>P(X=k) = e^(-&lambda;) &middot; &lambda;^k / k!</code>
+                  <span class="math-formula">P(X = k) = <span class="frac"><span class="num">e<sup>&minus;&lambda;</sup> &middot; &lambda;<sup>k</sup></span><span class="den">k!</span></span></span>
                 </p>
               </div>
               <div class="cdf-results-group">
@@ -421,7 +423,7 @@
           <h2 id="geometric-heading">Geometric Distribution</h2>
           <p class="subtitle">
             X ~ Geometric(p) &mdash; Probability Mass Function:
-            <code>P(X = k) = (1 - p)^(k - 1) &middot; p</code> for <code>k = 1, 2, 3, ...</code>
+            <span class="math-formula">P(X = k) = (1 &minus; p)<sup>k &minus; 1</sup> &middot; p</span> for <code>k = 1, 2, 3, ...</code>
           </p>
         </div>
       </div>
@@ -480,17 +482,17 @@
             <div class="card stat-card">
               <span class="stat-card-label">Mean</span>
               <strong id="geom-stat-mean" class="stat-card-value mono">3.3333</strong>
-              <span class="stat-card-formula">1 / p</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1</span><span class="den">p</span></span></span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">Variance</span>
               <strong id="geom-stat-var" class="stat-card-value mono">7.7778</strong>
-              <span class="stat-card-formula">(1 &minus; p) / p&sup2;</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">1 &minus; p</span><span class="den">p&sup2;</span></span></span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">Std. Deviation</span>
               <strong id="geom-stat-std" class="stat-card-value mono">2.7889</strong>
-              <span class="stat-card-formula">&radic;(1 &minus; p) / p</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">&radic;(1 &minus; p)</span><span class="den">p</span></span></span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">Second Moment E[X&sup2;]</span>
@@ -500,7 +502,7 @@
             <div class="card stat-card">
               <span class="stat-card-label">Skewness</span>
               <strong id="geom-stat-skew" class="stat-card-value mono">2.0319</strong>
-              <span class="stat-card-formula">(2 &minus; p) / &radic;(1 &minus; p)</span>
+              <span class="stat-card-formula"><span class="frac"><span class="num">2 &minus; p</span><span class="den">&radic;(1 &minus; p)</span></span></span>
             </div>
           </div>
 
@@ -509,7 +511,7 @@
               <div>
                 <h3>PMF &amp; CDF Calculator</h3>
                 <p class="pmf-formula">
-                  <code>P(X=k) = (1-p)^(k-1) &middot; p</code>
+                  <span class="math-formula">P(X = k) = (1 &minus; p)<sup>k &minus; 1</sup> &middot; p</span>
                 </p>
               </div>
               <div class="cdf-results-group">
@@ -548,7 +550,9 @@
           <h2 id="normal-heading">Normal Distribution &mdash; Manufacturing Quality Control</h2>
           <p class="subtitle">
             X ~ N(&mu;, &sigma;&sup2;) &mdash; Probability Density Function:
-            <code>f(x) = (1 / (&sigma;&radic;(2&pi;))) &middot; exp(-(x - &mu;)&sup2; / (2&sigma;&sup2;))</code>
+            <span class="math-formula">
+              f(x) = <span class="frac"><span class="num">1</span><span class="den">&sigma;&radic;(2&pi;)</span></span> &middot; exp(&minus;<span class="frac"><span class="num">(x &minus; &mu;)&sup2;</span><span class="den">2&sigma;&sup2;</span></span>)
+            </span>
           </p>
         </div>
       </div>
@@ -624,12 +628,12 @@
             <div class="card stat-card">
               <span class="stat-card-label">Below LSL P(X &lt; LSL)</span>
               <strong id="norm-below-val" class="stat-card-value mono">0.0228 (2.28%)</strong>
-              <span class="stat-card-formula">&Phi;((LSL &minus; &mu;) / &sigma;)</span>
+              <span class="stat-card-formula">&Phi;<span class="frac"><span class="num">LSL &minus; &mu;</span><span class="den">&sigma;</span></span></span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">Above USL P(X &gt; USL)</span>
               <strong id="norm-above-val" class="stat-card-value mono">0.0228 (2.28%)</strong>
-              <span class="stat-card-formula">1 &minus; &Phi;((USL &minus; &mu;) / &sigma;)</span>
+              <span class="stat-card-formula">1 &minus; &Phi;<span class="frac"><span class="num">USL &minus; &mu;</span><span class="den">&sigma;</span></span></span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">Expected Defective</span>
@@ -714,14 +718,14 @@
         <div class="binomial-main">
           <div class="stat-cards-grid" aria-label="Exponential distribution metrics">
             <div class="card stat-card">
-              <span class="stat-card-label">Mean Inter-arrival (1/&lambda;)</span>
+              <span class="stat-card-label">Mean Inter-arrival</span>
               <strong id="exp-mean-val" class="stat-card-value mono">5.00 s</strong>
-              <span id="exp-mean-min" class="stat-card-formula">0.0833 min</span>
+              <span id="exp-mean-min" class="stat-card-formula">0.0833 min (<span class="frac"><span class="num">1</span><span class="den">&lambda;</span></span>)</span>
             </div>
             <div class="card stat-card">
-              <span class="stat-card-label">Variance (1/&lambda;&sup2;)</span>
+              <span class="stat-card-label">Variance</span>
               <strong id="exp-var-val" class="stat-card-value mono">25.00 s&sup2;</strong>
-              <span id="exp-var-min" class="stat-card-formula">0.0069 min&sup2;</span>
+              <span id="exp-var-min" class="stat-card-formula">0.0069 min&sup2; (<span class="frac"><span class="num">1</span><span class="den">&lambda;&sup2;</span></span>)</span>
             </div>
             <div class="card stat-card">
               <span class="stat-card-label">P(T &le; <span id="exp-t1-label-a">5</span> s)</span>
@@ -761,14 +765,16 @@
       </div>
     </section>
 
-    <!-- Central Limit Theorem Layout View -->
+    <!-- Central Limit Theorem View -->
     <section id="view-clt" class="view" aria-labelledby="clt-heading" hidden>
       <div class="section-header">
         <div>
           <h2 id="clt-heading">Central Limit Theorem &mdash; Warehouse Processing Time</h2>
           <p class="subtitle">
             Sample Mean Distribution:
-            <code>X&#772; ~ N(&mu;, &sigma;&sup2; / n)</code> for large sample size <code>n</code>
+            <span class="math-formula">
+              X&#772; ~ N(&mu;, <span class="frac"><span class="num">&sigma;&sup2;</span><span class="den">n</span></span>), &nbsp; SE = <span class="frac"><span class="num">&sigma;</span><span class="den">&radic;n</span></span>
+            </span>
           </p>
         </div>
       </div>
@@ -777,45 +783,90 @@
         <strong>Industry Problem Statement:</strong> A fulfillment warehouse tracks individual order picking times with population
         mean <strong>&mu; = 15 min</strong> and standard deviation <strong>&sigma; = 5 min</strong>. Even if individual order times are
         skewed, the Central Limit Theorem states that the average processing time of a batch of <em>n</em> orders follows an
-        approximately Normal distribution.
+        approximately Normal distribution for large <em>n</em>.
       </div>
 
       <div class="binomial-layout">
         <aside class="card controls-card">
-          <h3>Input Parameters (Layout)</h3>
+          <h3>Input Parameters</h3>
           <div class="control-group">
             <div class="control-label-row">
               <label for="clt-mu">Population mean (&mu;, min)</label>
-              <input type="number" id="clt-mu" value="15" disabled>
+              <input type="number" id="clt-mu" step="0.5" value="15">
             </div>
+            <small class="hint">Mean order picking time in minutes</small>
+            <small id="clt-mu-error" class="error-msg" role="alert" hidden></small>
           </div>
           <div class="control-group">
             <div class="control-label-row">
               <label for="clt-sigma">Population std. dev. (&sigma;, min)</label>
-              <input type="number" id="clt-sigma" value="5" disabled>
+              <input type="number" id="clt-sigma" min="0.1" step="0.5" value="5">
             </div>
+            <small class="hint">Must be positive (&sigma; &gt; 0)</small>
+            <small id="clt-sigma-error" class="error-msg" role="alert" hidden></small>
           </div>
           <div class="control-group">
             <div class="control-label-row">
               <label for="clt-n">Batch sample size (<em>n</em>)</label>
-              <input type="number" id="clt-n" value="30" disabled>
+              <input type="number" id="clt-n" min="1" max="500" step="1" value="30">
             </div>
+            <small class="hint">Integer &ge; 1 (CLT holds well for n &ge; 30)</small>
+            <small id="clt-n-error" class="error-msg" role="alert" hidden></small>
           </div>
-          <span class="badge badge-pending">Calculations Planned</span>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="clt-xbar">Target batch mean (x&#772;, min)</label>
+              <input type="number" id="clt-xbar" step="0.25" value="16">
+            </div>
+            <small class="hint">Threshold for evaluating P(X&#772; &le; x&#772;) and P(X&#772; &gt; x&#772;)</small>
+            <small id="clt-xbar-error" class="error-msg" role="alert" hidden></small>
+          </div>
         </aside>
 
         <div class="binomial-main">
-          <div class="card placeholder-card" style="max-width: 100%;">
-            <span class="badge badge-pending">Module Layout</span>
-            <h3>Interactive Calculation &amp; Visualization</h3>
-            <p>
-              This module layout is prepared for the Central Limit Theorem simulation and standard error
-              (<code>SE = &sigma; / &radic;n</code>) calculations. Use the <strong>Normal</strong> or
-              <strong>Exponential</strong> modules for live interactive calculations.
-            </p>
-            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-              <button type="button" class="btn btn-primary" data-route="normal">Open Normal Module</button>
-              <button type="button" class="btn btn-secondary" data-route="exponential">Open Exponential Module</button>
+          <div class="stat-cards-grid" aria-label="CLT sampling distribution metrics">
+            <div class="card stat-card">
+              <span class="stat-card-label">Mean of X&#772;</span>
+              <strong id="clt-mean-val" class="stat-card-value mono">15.00 min</strong>
+              <span class="stat-card-formula">&mu;</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Standard Error</span>
+              <strong id="clt-se-val" class="stat-card-value mono">0.9129 min</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">&sigma;</span><span class="den">&radic;n</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">Z-score at x&#772;</span>
+              <strong id="clt-z-val" class="stat-card-value mono">1.0954</strong>
+              <span class="stat-card-formula"><span class="frac"><span class="num">x&#772; &minus; &mu;</span><span class="den">SE</span></span></span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(X&#772; &le; <span id="clt-xbar-label-a">16.00</span> min)</span>
+              <strong id="clt-cdf-val" class="stat-card-value mono">0.8633</strong>
+              <span class="stat-card-formula">&Phi;(Z)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-card-label">P(X&#772; &gt; <span id="clt-xbar-label-b">16.00</span> min)</span>
+              <strong id="clt-gt-val" class="stat-card-value mono">0.1367</strong>
+              <span class="stat-card-formula">1 &minus; &Phi;(Z)</span>
+            </div>
+          </div>
+
+          <div class="card interpretation-card" aria-live="polite">
+            <h3>Warehouse Processing Interpretation</h3>
+            <p id="clt-interpretation" class="pmf-meaning"></p>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Sampling Distribution of Batch Mean X&#772;</h3>
+              <div class="chart-legend">
+                <span><i class="legend-swatch swatch-accept"></i>P(X&#772; &le; x&#772;)</span>
+                <span><i class="legend-swatch swatch-above"></i>P(X&#772; &gt; x&#772;)</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="clt-chart" viewBox="0 0 720 380" role="img" aria-label="CLT Sampling Distribution Curve"></svg>
             </div>
           </div>
         </div>
