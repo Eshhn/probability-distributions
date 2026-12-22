@@ -39,6 +39,7 @@ Repository: https://github.com/Eshhn/probability-distributions
 
 - `notebooks/probability_and_bayes_theorem.ipynb` — Classical & empirical probability, addition/multiplication rules, Law of Large Numbers simulation, and Bayes' Theorem
 - `notebooks/discrete_probability_distributions.ipynb` — Binomial, Poisson, and Geometric PMF/moments analysis and Monte Carlo simulations
+- `notebooks/continuous_distributions_and_clt.ipynb` — Normal and Exponential distributions, memoryless property, and Central Limit Theorem simulation
 - `notebooks/least_squares_curve_fitting.ipynb` — Linear, quadratic, exponential, and power curve fitting via Least Squares with $R^2$ evaluation
 - `notebooks/correlation_and_regression.ipynb` — Pearson correlation, Spearman rank correlation, and linear regression lines
 - `notebooks/sampling_z_test_confidence_intervals.ipynb` — Sampling distributions, standard error convergence, confidence intervals, and Z-tests
