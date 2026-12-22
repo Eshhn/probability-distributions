@@ -397,11 +397,23 @@ input[type="range"] {
   color: var(--text-muted);
 }
 
-/* PMF Calculator Card */
-.pmf-calc-card {
+/* PMF & CDF Calculator Cards */
+.pmf-calc-card,
+.cdf-calc-card {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+}
+
+.cdf-results-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.cdf-gt-box {
+  background-color: #eef2f7;
+  color: var(--text);
 }
 
 .pmf-calc-header {

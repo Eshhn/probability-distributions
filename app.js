@@ -96,6 +96,10 @@
   const pmfResultVal = document.getElementById("pmf-result-val");
   const pmfSubstituted = document.getElementById("pmf-substituted");
   const pmfMeaning = document.getElementById("pmf-meaning");
+  const cdfKLabel = document.getElementById("cdf-k-label");
+  const cdfGtKLabel = document.getElementById("cdf-gt-k-label");
+  const cdfLeVal = document.getElementById("cdf-le-val");
+  const cdfGtVal = document.getElementById("cdf-gt-val");
   const chartHoverInfo = document.getElementById("chart-hover-info");
   const chartSvg = document.getElementById("binomial-chart");
 
@@ -214,9 +218,12 @@
       pGe += pmf[i];
     }
 
+    const cdf = Math.min(pLe, 1);
+    const pGt = Math.max(0, 1 - cdf);
+
     selectedKLabel.textContent = k;
     probEq.textContent = pmf[k].toFixed(4);
-    probLe.textContent = Math.min(pLe, 1).toFixed(4);
+    probLe.textContent = cdf.toFixed(4);
     probGe.textContent = Math.min(pGe, 1).toFixed(4);
 
     pmfKLabel.textContent = k;
@@ -225,6 +232,11 @@
     const successWord = k === 1 ? "success" : "successes";
     const trialWord = n === 1 ? "trial" : "trials";
     pmfMeaning.textContent = `This is the probability of getting exactly ${k} ${successWord} in ${n} independent ${trialWord} when each trial has a ${p.toFixed(2)} probability of success.`;
+
+    cdfKLabel.textContent = k;
+    cdfGtKLabel.textContent = k;
+    cdfLeVal.textContent = cdf.toFixed(6);
+    cdfGtVal.textContent = pGt.toFixed(6);
 
     chartHoverInfo.textContent = `k = ${k}, P(X = ${k}) = ${pmf[k].toFixed(6)}`;
 

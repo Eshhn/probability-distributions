@@ -199,6 +199,30 @@
             </p>
           </div>
 
+          <div class="card cdf-calc-card" aria-live="polite">
+            <div class="pmf-calc-header">
+              <div>
+                <h3>CDF Calculator</h3>
+                <p class="pmf-formula">
+                  <code>P(X &gt; k) = 1 - P(X &le; k)</code>
+                </p>
+              </div>
+              <div class="cdf-results-group">
+                <div class="pmf-result-box">
+                  <span class="pmf-result-label mono">P(X &le; <span id="cdf-k-label">7</span>)</span>
+                  <strong id="cdf-le-val" class="pmf-result-val mono">0.601031</strong>
+                </div>
+                <div class="pmf-result-box cdf-gt-box">
+                  <span class="pmf-result-label mono">P(X &gt; <span id="cdf-gt-k-label">7</span>)</span>
+                  <strong id="cdf-gt-val" class="pmf-result-val mono">0.398969</strong>
+                </div>
+              </div>
+            </div>
+            <p class="pmf-meaning">
+              P(X &le; k) means the probability of getting k or fewer successes.
+            </p>
+          </div>
+
           <div class="card chart-card">
             <div class="chart-header">
               <h3>Probability Mass Function (PMF)</h3>

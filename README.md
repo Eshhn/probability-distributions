@@ -7,6 +7,7 @@ An interactive educational web application for an undergraduate AIML laboratory 
 1. **Binomial Distribution** *(Implemented)*
    - Interactive parameters for number of trials ($n \in [1, 100]$, default `20`) and probability of success ($p \in [0, 1]$, default `0.35`), with live input validation and selected-value display
    - Binomial PMF calculator for $k$ ($0 \le k \le n$) with validation, mathematical expression $P(X=k) = C(n,k)\,p^k\,(1-p)^{n-k}$, and plain-language interpretation
+   - Binomial CDF calculator displaying $P(X \le k)$ and $P(X > k) = 1 - P(X \le k)$ with explanation
    - Summary statistic cards: Mean ($np$), Variance ($np(1-p)$), Standard Deviation ($\sqrt{np(1-p)}$), Second Moment $E[X^2]$ ($\text{Variance} + \text{Mean}^2$), and Skewness ($\frac{1-2p}{\sqrt{np(1-p)}}$)
    - Cumulative probabilities: $P(X \le k)$ and $P(X \ge k)$
    - Interactive SVG Probability Mass Function (PMF) bar chart
