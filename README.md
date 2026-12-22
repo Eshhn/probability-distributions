@@ -10,7 +10,7 @@ An interactive educational web application for an undergraduate AIML laboratory 
    - Binomial CDF calculator displaying $P(X \le k)$ and $P(X > k) = 1 - P(X \le k)$ with explanation
    - Summary statistic cards: Mean ($np$), Variance ($np(1-p)$), Standard Deviation ($\sqrt{np(1-p)}$), Second Moment $E[X^2]$ ($\text{Variance} + \text{Mean}^2$), and Skewness ($\frac{1-2p}{\sqrt{np(1-p)}}$)
    - Cumulative probabilities: $P(X \le k)$ and $P(X \ge k)$
-   - Interactive SVG Probability Mass Function (PMF) bar chart
+   - Interactive SVG Probability Mass Function (PMF) bar chart for $X = 0, \dots, n$ with a vertical dashed mean reference line and hover tooltip
 2. **Poisson Distribution** *(Planned / Placeholder)*
 3. **Geometric Distribution** *(Planned / Placeholder)*
 

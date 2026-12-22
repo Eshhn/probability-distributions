@@ -101,6 +101,8 @@
   const cdfLeVal = document.getElementById("cdf-le-val");
   const cdfGtVal = document.getElementById("cdf-gt-val");
   const chartHoverInfo = document.getElementById("chart-hover-info");
+  const chartTooltip = document.getElementById("chart-tooltip");
+  const chartWrapper = document.querySelector(".chart-wrapper");
   const chartSvg = document.getElementById("binomial-chart");
 
   function clamp(val, min, max) {
@@ -238,9 +240,9 @@
     cdfLeVal.textContent = cdf.toFixed(6);
     cdfGtVal.textContent = pGt.toFixed(6);
 
-    chartHoverInfo.textContent = `k = ${k}, P(X = ${k}) = ${pmf[k].toFixed(6)}`;
+    chartHoverInfo.textContent = `X = ${k}, P(X=${k}) = ${pmf[k].toFixed(6)}`;
 
-    renderChart(pmf, n, k);
+    renderChart(pmf, n, k, mean);
   }
 
   function createSvgEl(tag, attrs = {}) {
@@ -251,14 +253,31 @@
     return el;
   }
 
-  function renderChart(pmf, n, selectedK) {
+  function showTooltip(event, xVal, prob) {
+    chartTooltip.textContent = `X = ${xVal}\nP(X=${xVal}) = ${prob.toFixed(6)}`;
+    chartTooltip.hidden = false;
+
+    const wrapperRect = chartWrapper.getBoundingClientRect();
+    const offsetX = event.clientX - wrapperRect.left + 12;
+    const offsetY = event.clientY - wrapperRect.top - 12;
+    const maxLeft = Math.max(8, wrapperRect.width - chartTooltip.offsetWidth - 8);
+    chartTooltip.style.left = `${Math.min(Math.max(8, offsetX), maxLeft)}px`;
+    chartTooltip.style.top = `${Math.max(8, offsetY - chartTooltip.offsetHeight)}px`;
+  }
+
+  function hideTooltip() {
+    chartTooltip.hidden = true;
+  }
+
+  function renderChart(pmf, n, selectedK, mean) {
     const width = 720;
     const height = 400;
-    const margin = { top: 24, right: 20, bottom: 48, left: 60 };
+    const margin = { top: 28, right: 20, bottom: 48, left: 60 };
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
 
     chartSvg.replaceChildren();
+    hideTooltip();
 
     const maxProb = Math.max(...pmf, 0.05);
     const yMax = Math.min(1, maxProb * 1.15);
@@ -338,15 +357,21 @@
       });
 
       const title = createSvgEl("title");
-      title.textContent = `k = ${i}, P(X = ${i}) = ${prob.toFixed(6)}`;
+      title.textContent = `X = ${i}\nP(X=${i}) = ${prob.toFixed(6)}`;
       rect.appendChild(title);
 
-      rect.addEventListener("mouseenter", () => {
-        chartHoverInfo.textContent = `k = ${i}, P(X = ${i}) = ${prob.toFixed(6)}`;
+      rect.addEventListener("mouseenter", (event) => {
+        chartHoverInfo.textContent = `X = ${i}, P(X=${i}) = ${prob.toFixed(6)}`;
+        showTooltip(event, i, prob);
+      });
+
+      rect.addEventListener("mousemove", (event) => {
+        showTooltip(event, i, prob);
       });
 
       rect.addEventListener("mouseleave", () => {
-        chartHoverInfo.textContent = `k = ${state.k}, P(X = ${state.k}) = ${pmf[state.k].toFixed(6)}`;
+        chartHoverInfo.textContent = `X = ${state.k}, P(X=${state.k}) = ${pmf[state.k].toFixed(6)}`;
+        hideTooltip();
       });
 
       rect.addEventListener("click", () => {
@@ -372,6 +397,33 @@
       }
     }
 
+    // Vertical dashed reference line at the mean
+    const meanX = margin.left + (mean + 0.5) * step;
+    chartSvg.appendChild(
+      createSvgEl("line", {
+        x1: meanX,
+        y1: margin.top,
+        x2: meanX,
+        y2: margin.top + plotH,
+        stroke: "#dc2626",
+        "stroke-width": 2,
+        "stroke-dasharray": "6 4",
+      })
+    );
+
+    const placeRight = mean <= n / 2;
+    const meanLabel = createSvgEl("text", {
+      x: placeRight ? meanX + 6 : meanX - 6,
+      y: margin.top + 14,
+      "text-anchor": placeRight ? "start" : "end",
+      "font-size": 11,
+      "font-weight": "700",
+      fill: "#dc2626",
+      "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    });
+    meanLabel.textContent = `Mean = ${formatStat(mean)}`;
+    chartSvg.appendChild(meanLabel);
+
     // Axis titles
     const xTitle = createSvgEl("text", {
       x: margin.left + plotW / 2,
@@ -381,7 +433,7 @@
       fill: "#475569",
       "font-weight": "600",
     });
-    xTitle.textContent = "Number of successes (k)";
+    xTitle.textContent = "Number of successes X";
     chartSvg.appendChild(xTitle);
 
     const yTitle = createSvgEl("text", {
@@ -393,7 +445,7 @@
       "font-weight": "600",
       transform: `rotate(-90 16 ${margin.top + plotH / 2})`,
     });
-    yTitle.textContent = "P(X = k)";
+    yTitle.textContent = "Probability P(X)";
     chartSvg.appendChild(yTitle);
   }
 
